@@ -10,5 +10,5 @@
     "verbatimModuleSyntax": true,
     "types": ["node"]
   },
-  "include": ["packages/*/src", "services/*/src", "services/*/test", "scripts", "vitest.config.ts"]
+  "include": ["packages/*/src", "services/*/src", "services/*/test", "scripts"]
 }

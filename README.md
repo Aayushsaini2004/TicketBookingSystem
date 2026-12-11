@@ -12,6 +12,16 @@ A full-stack ticket booking app built for the Incubyte TDD kata: Node.js/TypeScr
 |---|---|
 | ![My bookings](docs/screenshots/my-bookings.jpg) | ![Admin](docs/screenshots/admin.jpg) |
 
+## Folder layout
+
+```text
+backend/    packages/ (shared code), services/ (gateway, auth, event, booking, ai), scripts/
+frontend/   React + Tailwind app
+docs/       screenshots and test report
+```
+
+Run the commands below from the repository root.
+
 ## Run it locally
 
 Needs Node.js 22 or newer.
@@ -24,7 +34,7 @@ npm run web              # frontend on http://localhost:5173 (second terminal)
 npm run seed             # admin account and sample events (third terminal, once)
 ```
 
-`MONGO_URI` is optional. If unset, `npm run dev` downloads and runs a local MongoDB that keeps its data in `.data/`. To use your own server (for example `docker compose up -d`), set `MONGO_URI` in `.env`.
+`MONGO_URI` is optional. If unset, `npm run dev` downloads and runs a local MongoDB that keeps its data in `.data/`. To use your own server (for example `docker compose -f backend/docker-compose.yml up -d`), set `MONGO_URI` in `.env`.
 
 The seeded admin is `admin@example.com` / `admin-password` (change with `ADMIN_EMAIL` and `ADMIN_PASSWORD`). These defaults are for local development only.
 
@@ -49,7 +59,7 @@ The latest results are in [docs/test-report.md](docs/test-report.md). Backend se
 | event-service | events, search, seat inventory | tbs_events |
 | booking-service | bookings and cancellation | tbs_bookings |
 | ai-service | form assistant, recommendations, booking agent | tbs_ai |
-| apps/web | React single-page app | none |
+| frontend | React single-page app | none |
 
 **Seats are never oversold.** The event service takes seats with one conditional update (enough seats and not started), and each reservation has an id, so retries do not take or return seats twice. The booking service releases the seats if it cannot save the booking.
 

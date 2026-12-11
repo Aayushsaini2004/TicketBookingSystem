@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/*",
-    "services/*",
-    "apps/*"
+    "backend/packages/*",
+    "backend/services/*",
+    "frontend"
   ],
   "engines": {
     "node": ">=22"
@@ -13,9 +13,9 @@
   "scripts": {
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/web",
-    "dev": "tsx --env-file-if-exists=.env scripts/dev.ts",
-    "seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "typecheck": "tsc --noEmit -p backend && tsc --noEmit -p frontend",
+    "dev": "tsx --env-file-if-exists=.env backend/scripts/dev.ts",
+    "seed": "tsx --env-file-if-exists=.env backend/scripts/seed.ts",
     "web": "npm run dev -w @tbs/web"
   },
   "dependencies": {
@@ -24,30 +24,21 @@
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
     "@types/supertest": "^7.2.1",
-    "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.2.0",
     "mongodb-memory-server": "^12.0.0",
     "supertest": "^7.3.2",
-    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }

@@ -16,5 +16,5 @@ if (!process.env.MONGO_URI) {
 }
 
 for (const service of ['auth-service', 'event-service', 'booking-service', 'ai-service', 'gateway']) {
-  spawn('npx', ['tsx', `services/${service}/src/server.ts`], { stdio: 'inherit', env: process.env });
+  spawn('npx', ['tsx', `backend/services/${service}/src/server.ts`], { stdio: 'inherit', env: process.env });
 }
