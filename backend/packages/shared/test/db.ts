@@ -11,7 +11,9 @@ export interface TestDb {
 
 /** A throwaway MongoDB for one test file. */
 export async function startTestDb(): Promise<TestDb> {
-  const server = await MongoMemoryServer.create();
+  const server = await MongoMemoryServer.create({
+    binary: { version: '6.0.14' },
+  });
   const connection = await mongoose.createConnection(server.getUri(), { dbName: 'test' }).asPromise();
 
   return {
